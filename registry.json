@@ -182,7 +182,7 @@
         },
         "@utility tmx-backdrop": {
           "background-color": "var(--tmx-ink)",
-          "background-image": "radial-gradient(ellipse 70% 55% at 15% 0%, color-mix(in srgb, var(--tmx-accent) 16%, transparent), transparent 70%), radial-gradient(ellipse 60% 50% at 95% 100%, rgb(167 139 250 / 0.10), transparent 70%)"
+          "background-image": "radial-gradient(ellipse 70% 55% at 15% 0%, color-mix(in srgb, var(--tmx-accent) 30%, transparent), transparent 70%), radial-gradient(ellipse 60% 55% at 95% 100%, rgb(167 139 250 / 0.20), transparent 70%)"
         },
         "@keyframes tmx-pop": {
           "from": {
@@ -511,8 +511,8 @@
       "title": "Agent Avatar",
       "description": "Deterministic DiceBear notionists face on a solid circle that follows the accent.",
       "dependencies": [
-        "@dicebear/core",
-        "@dicebear/collection"
+        "@dicebear/core@^9.4.2",
+        "@dicebear/collection@^9.4.2"
       ],
       "registryDependencies": [
         "@tmx/theme"

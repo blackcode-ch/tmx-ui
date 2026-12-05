@@ -120,7 +120,7 @@ const css = {
   "@utility tmx-backdrop": {
     "background-color": "var(--tmx-ink)",
     "background-image":
-      "radial-gradient(ellipse 70% 55% at 15% 0%, color-mix(in srgb, var(--tmx-accent) 16%, transparent), transparent 70%), radial-gradient(ellipse 60% 50% at 95% 100%, rgb(167 139 250 / 0.10), transparent 70%)",
+      "radial-gradient(ellipse 70% 55% at 15% 0%, color-mix(in srgb, var(--tmx-accent) 30%, transparent), transparent 70%), radial-gradient(ellipse 60% 55% at 95% 100%, rgb(167 139 250 / 0.20), transparent 70%)",
   },
   "@keyframes tmx-pop": {
     from: { opacity: "0", transform: "scale(0.96)" },

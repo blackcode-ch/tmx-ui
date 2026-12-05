@@ -41,7 +41,7 @@ function Composer({
   onStop,
   tools,
   modelSlot,
-  hint = "Enter to send · Shift+Enter for a new line",
+  hint = "Enter to send",
   top,
   ...props
 }: ComposerProps) {

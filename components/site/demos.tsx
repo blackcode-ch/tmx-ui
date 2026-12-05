@@ -566,6 +566,7 @@ export function Gallery() {
         actions={<Button variant="ghost" size="icon-sm" aria-label="Settings"><Settings /></Button>}
       >
         <p className="text-sm text-muted-foreground">Found 2 flaky tests in the sidebar suite. Fixing the first now.</p>
+        <div className="min-h-24 flex-1" />
         <Composer placeholder="Reply to Atlas…" hint={null} modelSlot={<Chip variant="model" className="mr-2">sonnet</Chip>} />
       </GlassWindow>
       <div className="flex flex-col gap-5">

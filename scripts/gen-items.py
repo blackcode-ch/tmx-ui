@@ -20,7 +20,7 @@ P = [
  ("glass-window","Glass Window","The TMX floating window: glass frame with header, bands, scrolling body and footer.",[],[]),
  ("chip","Chip","Compact label: default, status (coloured dot), model (mono) and filter chips.",[CVA],[]),
  ("composer","Composer","Message box: auto-growing field, tools, a slot for a model/usage chip, and Send.",["lucide-react"],[]),
- ("agent-avatar","Agent Avatar","Deterministic DiceBear notionists face on a solid circle that follows the accent.",["@dicebear/core","@dicebear/collection"],[]),
+ ("agent-avatar","Agent Avatar","Deterministic DiceBear notionists face on a solid circle that follows the accent.",["@dicebear/core@^9.4.2","@dicebear/collection@^9.4.2"],[]),
 ]
 reg = json.load(open("registry.json"))
 theme = [i for i in reg["items"] if i["name"] == "theme"]

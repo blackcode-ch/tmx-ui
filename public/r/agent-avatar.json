@@ -4,8 +4,8 @@
   "title": "Agent Avatar",
   "description": "Deterministic DiceBear notionists face on a solid circle that follows the accent.",
   "dependencies": [
-    "@dicebear/core",
-    "@dicebear/collection"
+    "@dicebear/core@^9.4.2",
+    "@dicebear/collection@^9.4.2"
   ],
   "registryDependencies": [
     "@tmx/theme"
