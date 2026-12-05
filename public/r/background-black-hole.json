@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "background-black-hole",
+  "title": "Background: Black hole",
+  "description": "The TMX Black hole look as a ready-to-use component (BlackholeBackground). Installs the shared background engine.",
+  "registryDependencies": [
+    "@tmx/background"
+  ],
+  "files": [
+    {
+      "path": "registry/tmx/ui/background-black-hole.tsx",
+      "content": "import { TmxBackground, type TmxBackgroundProps } from \"./background\"\r\n\r\n/** The TMX Black hole look. Same props as TmxBackground, minus `look`. */\r\nexport function BlackholeBackground(props: Omit<TmxBackgroundProps, \"look\">) {\r\n  return <TmxBackground look=\"black-hole\" {...props} />\r\n}\r\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -31,6 +31,8 @@ you need is not in the list below, say so and ask; do not improvise it.
 ## Parts (`npx shadcn@latest add @tmx/<name>`)
 
 - `theme`: CSS variables + `tmx-glass` / `tmx-backdrop` utilities.
+- `background` / `background-<look>`: animated WebGL backdrop (looks: horizon, pinch, ember, eclipse, meadow, sakura, matrix, black-hole). Fill a positioned parent; use `className="fixed inset-0 -z-10"` plus a dark scrim behind text.
+- `logo`: `Logo` (TMX mark, currentColor) and `Brand` (mark + name).
 - `button`: variants default (CTA), secondary, accent, ghost, destructive, link; sizes xs..lg, icon*.
 - `input`, `textarea`, `select`, `switch`: form controls; focus ring follows the accent.
 - `badge`: small count/label pill.

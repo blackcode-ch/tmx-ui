@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "background-horizon",
+  "title": "Background: Horizon",
+  "description": "The TMX Horizon look as a ready-to-use component (HorizonBackground). Installs the shared background engine.",
+  "registryDependencies": [
+    "@tmx/background"
+  ],
+  "files": [
+    {
+      "path": "registry/tmx/ui/background-horizon.tsx",
+      "content": "import { TmxBackground, type TmxBackgroundProps } from \"./background\"\r\n\r\n/** The TMX Horizon look. Same props as TmxBackground, minus `look`. */\r\nexport function HorizonBackground(props: Omit<TmxBackgroundProps, \"look\">) {\r\n  return <TmxBackground look=\"horizon\" {...props} />\r\n}\r\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

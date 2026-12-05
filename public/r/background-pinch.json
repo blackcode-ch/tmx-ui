@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "background-pinch",
+  "title": "Background: Pinch",
+  "description": "The TMX Pinch look as a ready-to-use component (PinchBackground). Installs the shared background engine.",
+  "registryDependencies": [
+    "@tmx/background"
+  ],
+  "files": [
+    {
+      "path": "registry/tmx/ui/background-pinch.tsx",
+      "content": "import { TmxBackground, type TmxBackgroundProps } from \"./background\"\r\n\r\n/** The TMX Pinch look. Same props as TmxBackground, minus `look`. */\r\nexport function PinchBackground(props: Omit<TmxBackgroundProps, \"look\">) {\r\n  return <TmxBackground look=\"pinch\" {...props} />\r\n}\r\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -523,6 +523,166 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "background",
+      "type": "registry:ui",
+      "title": "Background",
+      "description": "Animated TMX backdrop: one WebGL ASCII-gradient engine, eight looks (horizon, pinch, ember, eclipse, meadow, sakura, matrix, black hole). Props: look, accent, intensity, paused, maxFps. Pauses off screen and in hidden tabs, still under reduced motion.",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/tmx/ui/background.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/tmx/ui/background-engine.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/tmx/ui/background-engine.d.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/tmx/ui/background-looks.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "background-horizon",
+      "type": "registry:ui",
+      "title": "Background: Horizon",
+      "description": "The TMX Horizon look as a ready-to-use component (HorizonBackground). Installs the shared background engine.",
+      "registryDependencies": [
+        "@tmx/background"
+      ],
+      "files": [
+        {
+          "path": "registry/tmx/ui/background-horizon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "background-pinch",
+      "type": "registry:ui",
+      "title": "Background: Pinch",
+      "description": "The TMX Pinch look as a ready-to-use component (PinchBackground). Installs the shared background engine.",
+      "registryDependencies": [
+        "@tmx/background"
+      ],
+      "files": [
+        {
+          "path": "registry/tmx/ui/background-pinch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "background-ember",
+      "type": "registry:ui",
+      "title": "Background: Ember",
+      "description": "The TMX Ember look as a ready-to-use component (EmberBackground). Installs the shared background engine.",
+      "registryDependencies": [
+        "@tmx/background"
+      ],
+      "files": [
+        {
+          "path": "registry/tmx/ui/background-ember.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "background-eclipse",
+      "type": "registry:ui",
+      "title": "Background: Eclipse",
+      "description": "The TMX Eclipse look as a ready-to-use component (EclipseBackground). Installs the shared background engine.",
+      "registryDependencies": [
+        "@tmx/background"
+      ],
+      "files": [
+        {
+          "path": "registry/tmx/ui/background-eclipse.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "background-meadow",
+      "type": "registry:ui",
+      "title": "Background: Meadow",
+      "description": "The TMX Meadow look as a ready-to-use component (MeadowBackground). Installs the shared background engine.",
+      "registryDependencies": [
+        "@tmx/background"
+      ],
+      "files": [
+        {
+          "path": "registry/tmx/ui/background-meadow.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "background-sakura",
+      "type": "registry:ui",
+      "title": "Background: Sakura",
+      "description": "The TMX Sakura look as a ready-to-use component (SakuraBackground). Installs the shared background engine.",
+      "registryDependencies": [
+        "@tmx/background"
+      ],
+      "files": [
+        {
+          "path": "registry/tmx/ui/background-sakura.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "background-matrix",
+      "type": "registry:ui",
+      "title": "Background: Matrix",
+      "description": "The TMX Matrix look as a ready-to-use component (MatrixBackground). Installs the shared background engine.",
+      "registryDependencies": [
+        "@tmx/background"
+      ],
+      "files": [
+        {
+          "path": "registry/tmx/ui/background-matrix.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "background-black-hole",
+      "type": "registry:ui",
+      "title": "Background: Black hole",
+      "description": "The TMX Black hole look as a ready-to-use component (BlackholeBackground). Installs the shared background engine.",
+      "registryDependencies": [
+        "@tmx/background"
+      ],
+      "files": [
+        {
+          "path": "registry/tmx/ui/background-black-hole.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "logo",
+      "type": "registry:ui",
+      "title": "Logo",
+      "description": "The TMX mark (boxed pixel \"TM / X_\") and Brand lockup. Inline SVG, uses currentColor, no assets.",
+      "registryDependencies": [
+        "@tmx/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/tmx/ui/logo.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

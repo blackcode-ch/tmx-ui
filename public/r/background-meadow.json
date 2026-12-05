@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "background-meadow",
+  "title": "Background: Meadow",
+  "description": "The TMX Meadow look as a ready-to-use component (MeadowBackground). Installs the shared background engine.",
+  "registryDependencies": [
+    "@tmx/background"
+  ],
+  "files": [
+    {
+      "path": "registry/tmx/ui/background-meadow.tsx",
+      "content": "import { TmxBackground, type TmxBackgroundProps } from \"./background\"\r\n\r\n/** The TMX Meadow look. Same props as TmxBackground, minus `look`. */\r\nexport function MeadowBackground(props: Omit<TmxBackgroundProps, \"look\">) {\r\n  return <TmxBackground look=\"meadow\" {...props} />\r\n}\r\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -29,6 +29,16 @@ separator kbd glass-window chip composer agent-avatar`. Every part depends on `@
 
 AI agents: see [`skills/tmx-ui/SKILL.md`](skills/tmx-ui/SKILL.md). MCP: `npx shadcn@latest mcp init --client claude`.
 
+## Backgrounds and logo
+
+```bash
+npx shadcn@latest add @tmx/background            # <TmxBackground look="horizon" /> and all eight looks
+npx shadcn@latest add @tmx/background-horizon    # one look: also pinch, ember, eclipse, meadow, sakura, matrix, black-hole
+npx shadcn@latest add @tmx/logo                  # <Logo /> and <Brand />
+```
+
+Props: `look`, `accent`, `intensity`, `paused`, `maxFps` (default 30), `dpr`, `interactive`. Pauses in hidden tabs and off screen; one still frame under reduced motion.
+
 ## Develop
 
 ```bash

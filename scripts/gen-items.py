@@ -24,6 +24,7 @@ P = [
 ]
 reg = json.load(open("registry.json"))
 theme = [i for i in reg["items"] if i["name"] == "theme"]
+keep = [i for i in reg["items"] if i["name"].startswith("background") or i["name"]=="logo"]  # owned by hand, not generated here
 items = []
 for n,t,d,deps,rd in P:
     it = {"name":n,"type":"registry:ui","title":t,"description":d}
@@ -31,5 +32,5 @@ for n,t,d,deps,rd in P:
     it["registryDependencies"]=["@tmx/theme"]+[f"@tmx/{x}" for x in rd]
     it["files"]=[{"path":f"registry/tmx/ui/{n}.tsx","type":"registry:ui"}]
     items.append(it)
-reg = {"$schema":"https://ui.shadcn.com/schema/registry.json","name":"tmx","homepage":"https://tmx-ui.vercel.app","items":theme+items}
+reg = {"$schema":"https://ui.shadcn.com/schema/registry.json","name":"tmx","homepage":"https://tmx-ui.vercel.app","items":theme+items+keep}
 json.dump(reg,open("registry.json","w"),indent=2); open("registry.json","a").write("\n")

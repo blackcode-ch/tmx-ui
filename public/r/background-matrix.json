@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "background-matrix",
+  "title": "Background: Matrix",
+  "description": "The TMX Matrix look as a ready-to-use component (MatrixBackground). Installs the shared background engine.",
+  "registryDependencies": [
+    "@tmx/background"
+  ],
+  "files": [
+    {
+      "path": "registry/tmx/ui/background-matrix.tsx",
+      "content": "import { TmxBackground, type TmxBackgroundProps } from \"./background\"\r\n\r\n/** The TMX Matrix look. Same props as TmxBackground, minus `look`. */\r\nexport function MatrixBackground(props: Omit<TmxBackgroundProps, \"look\">) {\r\n  return <TmxBackground look=\"matrix\" {...props} />\r\n}\r\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}
