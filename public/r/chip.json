@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chip",
+  "title": "Chip",
+  "description": "Compact label: default, status (coloured dot), model (mono) and filter chips.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@tmx/theme"
+  ],
+  "files": [
+    {
+      "path": "registry/tmx/ui/chip.tsx",
+      "content": "import * as React from \"react\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\n\nimport { cn } from \"@/lib/utils\"\n\nconst chipVariants = cva(\n  \"inline-flex max-w-full min-w-0 shrink-0 items-center gap-1.5 rounded-[7px] border border-transparent font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-3 [&_svg]:shrink-0\",\n  {\n    variants: {\n      variant: {\n        // plain label chip\n        default: \"border-white/12 bg-white/[0.06] text-foreground/85\",\n        // status: a coloured dot + label\n        status: \"gap-1.5 border-white/12 bg-white/[0.06] text-foreground/85\",\n        // model / harness names: mono, outlined, no fill\n        model: \"gap-0 rounded-[4px] border-white/15 bg-transparent font-mono font-normal text-tmx-muted\",\n        // filter chips: accent when selected\n        filter: \"border-white/12 bg-white/[0.06] text-foreground/75 hover:bg-white/10\",\n      },\n      size: {\n        sm: \"px-2 py-0.5 text-[11px]\",\n        md: \"px-2.5 py-1 text-xs\",\n        lg: \"rounded-[9px] px-3 py-1.5 text-[13px]\",\n      },\n    },\n    defaultVariants: { variant: \"default\", size: \"md\" },\n  }\n)\n\nconst dotColor = {\n  neutral: \"bg-tmx-idle\",\n  idle: \"bg-tmx-idle\",\n  accent: \"bg-tmx-accent\",\n  green: \"bg-tmx-green\",\n  amber: \"bg-tmx-amber\",\n  red: \"bg-tmx-red\",\n  violet: \"bg-tmx-violet\",\n} as const\n\ntype ChipTone = keyof typeof dotColor\n\ntype ChipProps = Omit<React.ComponentProps<\"span\">, \"onClick\"> &\n  VariantProps<typeof chipVariants> & {\n    /** Dot colour for `variant=\"status\"`. Colour carries meaning here: green done, amber waiting, red error, accent working. */\n    tone?: ChipTone\n    /** Leading icon (a lucide icon element). */\n    icon?: React.ReactNode\n    /** Trailing count, dimmer than the label. */\n    count?: React.ReactNode\n    /** `variant=\"filter\"`: the selected look (accent fill). */\n    selected?: boolean\n    /** Makes the chip a button. */\n    onClick?: React.MouseEventHandler<HTMLButtonElement>\n  }\n\nfunction Chip({\n  className,\n  variant,\n  size,\n  tone = \"neutral\",\n  icon,\n  count,\n  selected,\n  onClick,\n  children,\n  ...props\n}: ChipProps) {\n  const cls = cn(\n    chipVariants({ variant, size }),\n    variant === \"filter\" &&\n      selected &&\n      \"border-tmx-accent-line bg-tmx-accent-soft text-tmx-accent-text hover:bg-tmx-accent-soft\",\n    onClick && \"cursor-pointer hover:bg-white/10\",\n    className\n  )\n  const inner = (\n    <>\n      {variant === \"status\" && (\n        <span aria-hidden className={cn(\"size-1.5 shrink-0 rounded-full\", dotColor[tone])} />\n      )}\n      {icon}\n      <span className=\"min-w-0 truncate\">{children}</span>\n      {count != null && <span className=\"font-normal text-tmx-faint\">{count}</span>}\n    </>\n  )\n  if (onClick) {\n    return (\n      <button\n        type=\"button\"\n        data-slot=\"chip\"\n        aria-pressed={variant === \"filter\" ? !!selected : undefined}\n        onClick={onClick}\n        className={cls}\n        {...(props as React.ComponentProps<\"button\">)}\n      >\n        {inner}\n      </button>\n    )\n  }\n  return (\n    <span data-slot=\"chip\" className={cls} {...props}>\n      {inner}\n    </span>\n  )\n}\n\nexport { Chip, chipVariants }\nexport type { ChipProps, ChipTone }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

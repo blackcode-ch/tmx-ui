@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-avatar",
+  "title": "Agent Avatar",
+  "description": "Deterministic DiceBear notionists face on a solid circle that follows the accent.",
+  "dependencies": [
+    "@dicebear/core",
+    "@dicebear/collection"
+  ],
+  "registryDependencies": [
+    "@tmx/theme"
+  ],
+  "files": [
+    {
+      "path": "registry/tmx/ui/agent-avatar.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { createAvatar } from \"@dicebear/core\"\nimport { notionists } from \"@dicebear/collection\"\n\nimport { cn } from \"@/lib/utils\"\n\ntype AgentAvatarProps = Omit<React.ComponentProps<\"span\">, \"color\"> & {\n  /** Seed. The same name always gives the same face. */\n  name: string\n  /** Diameter in px. */\n  size?: number\n  /**\n   * Circle colour. Defaults to the theme accent (follows --tmx-accent live).\n   * Pass any CSS colour to override, e.g. \"#A78BFA\".\n   */\n  color?: string\n}\n\n/**\n * Agent avatar: a DiceBear \"notionists\" face on a solid colour circle.\n * Style: notionists by Zoish (https://www.zoish.com), licensed CC0 1.0. Generation by @dicebear/core (MIT).\n */\nfunction AgentAvatar({ name, size = 32, color, className, style, ...props }: AgentAvatarProps) {\n  const uri = React.useMemo(\n    () => createAvatar(notionists, { seed: name }).toDataUri(),\n    [name]\n  )\n  return (\n    <span\n      data-slot=\"agent-avatar\"\n      role=\"img\"\n      aria-label={name}\n      className={cn(\"inline-block shrink-0 overflow-hidden rounded-full\", className)}\n      style={{\n        width: size,\n        height: size,\n        backgroundColor: color ?? \"var(--tmx-accent)\",\n        backgroundImage: `url(\"${uri}\")`,\n        backgroundSize: \"cover\",\n        backgroundPosition: \"center\",\n        ...style,\n      }}\n      {...props}\n    />\n  )\n}\n\nexport { AgentAvatar }\nexport type { AgentAvatarProps }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}
