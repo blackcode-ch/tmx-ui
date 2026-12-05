@@ -3,7 +3,7 @@ import { notFound } from "next/navigation"
 
 import { CodeBlock, InstallCommand } from "@/components/site/code-block"
 import { DemoList } from "@/components/site/demos"
-import { DocsSidebar } from "@/components/site/docs-sidebar"
+import { DocsSidebar, MobileDocsNav } from "@/components/site/docs-sidebar"
 import { DOC_ITEMS } from "@/lib/docs"
 
 export function generateStaticParams() {
@@ -22,13 +22,14 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
   if (idx < 0) notFound()
   const item = DOC_ITEMS[idx]
   return (
-    <div className="mx-auto flex max-w-[1400px] gap-10 px-5">
+    <div className="mx-auto flex max-w-[1400px] gap-8 px-4 py-8 sm:px-6">
       <DocsSidebar active={slug} />
-      <main className="min-w-0 flex-1 py-10 pb-24">
-        <div className="mx-auto max-w-3xl">
+      <main className="min-w-0 flex-1 pb-24">
+        <MobileDocsNav active={slug} />
+        <div className="site-scrim mx-auto max-w-3xl p-6 sm:p-8">
           <p className="text-xs font-medium tracking-wider text-tmx-faint uppercase">{item.group}</p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight text-tmx-title">{item.title}</h1>
-          <p className="mt-2 text-[15px] text-tmx-muted">{item.description}</p>
+          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-tmx-title">{item.title}</h1>
+          <p className="mt-2 text-[15px] leading-7 text-tmx-muted">{item.description}</p>
 
           <div className="mt-8">
             <DemoList slug={slug} />
@@ -39,7 +40,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
           <p className="mt-3 text-sm text-tmx-muted">
             Needs the <code className="font-mono text-foreground/80">@tmx</code> registry in your{" "}
             <code className="font-mono text-foreground/80">components.json</code>; see{" "}
-            <Link href="/#setup" className="text-tmx-accent-text underline underline-offset-4">
+            <Link href="/#setup" className="rounded text-tmx-accent-text underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring">
               setup
             </Link>
             . The theme installs with it.
@@ -59,6 +60,7 @@ function exportName(slug: string) {
     "scroll-area": "ScrollArea",
     "glass-window": "GlassWindow",
     "agent-avatar": "AgentAvatar",
+    logo: "Logo, Brand",
     kbd: "Kbd, KbdGroup",
     card: "Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter",
     dialog: "Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogFooter",

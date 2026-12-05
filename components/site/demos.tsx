@@ -35,6 +35,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Separator } from "@/registry/tmx/ui/separator"
 import { Switch } from "@/registry/tmx/ui/switch"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/tmx/ui/tabs"
+import { Brand, Logo } from "@/registry/tmx/ui/logo"
 import { Textarea } from "@/registry/tmx/ui/textarea"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/tmx/ui/tooltip"
 import { CodeBlock } from "@/components/site/code-block"
@@ -508,6 +509,23 @@ export const DEMOS: Record<string, Demo[]> = {
       wide: true,
     },
   ],
+  logo: [
+    {
+      title: "Mark and brand lockup",
+      code: `<Logo size="large" />
+<Logo size={24} />
+<Brand />
+<Brand name="TMX UI" sub={null} />`,
+      node: (
+        <div className="flex flex-wrap items-center gap-8">
+          <Logo size="large" />
+          <Logo size={24} />
+          <Brand />
+          <Brand name="TMX UI" sub={null} />
+        </div>
+      ),
+    },
+  ],
   "agent-avatar": [
     {
       title: "Seeded by name, default accent",
@@ -545,65 +563,12 @@ export function DemoList({ slug }: { slug: string }) {
       {demos.map((d, i) => (
         <section key={i} className="flex flex-col gap-3">
           <h3 className="text-sm font-semibold text-tmx-title">{d.title}</h3>
-          <div className="tmx-backdrop flex min-h-[220px] items-center justify-center rounded-2xl border border-white/10 p-8">
+          <div className="flex min-h-[220px] items-center justify-center rounded-2xl border border-white/10 bg-[#0a0d1a]/80 p-6 sm:p-8">
             {d.node}
           </div>
           <CodeBlock code={d.code} />
         </section>
       ))}
-    </div>
-  )
-}
-
-export function Gallery() {
-  return (
-    <div className="grid gap-5 md:grid-cols-2">
-      <GlassWindow
-        title="Atlas"
-        subtitle="Reviewing PR #482"
-        leading={<AgentAvatar name="Atlas" size={28} />}
-        afterTitle={<Chip variant="status" tone="accent">Working</Chip>}
-        actions={<Button variant="ghost" size="icon-sm" aria-label="Settings"><Settings /></Button>}
-      >
-        <p className="text-sm text-muted-foreground">Found 2 flaky tests in the sidebar suite. Fixing the first now.</p>
-        <div className="min-h-24 flex-1" />
-        <Composer placeholder="Reply to Atlas…" hint={null} modelSlot={<Chip variant="model" className="mr-2">sonnet</Chip>} />
-      </GlassWindow>
-      <div className="flex flex-col gap-5">
-        <Card>
-          <CardHeader>
-            <CardTitle>Nightly review</CardTitle>
-            <CardDescription>Runs at 02:00 on main</CardDescription>
-            <CardAction><Chip variant="status" tone="green">Passed</Chip></CardAction>
-          </CardHeader>
-          <CardContent className="flex flex-wrap gap-2">
-            <Chip variant="filter" selected count={24}>All</Chip>
-            <Chip variant="filter" count={6}>Mine</Chip>
-            <Chip variant="model">claude-sonnet</Chip>
-          </CardContent>
-          <CardFooter className="gap-2">
-            <Button size="sm">Run now</Button>
-            <Button size="sm" variant="secondary">Edit</Button>
-            <Button size="sm" variant="accent">Accent</Button>
-          </CardFooter>
-        </Card>
-        <Card>
-          <CardContent className="flex flex-col gap-4">
-            <div className="flex items-center justify-between text-sm"><span>Notifications</span><Switch defaultChecked /></div>
-            <Separator />
-            <Tabs defaultValue="a">
-              <TabsList>
-                <TabsTrigger value="a">Overview</TabsTrigger>
-                <TabsTrigger value="b">Usage</TabsTrigger>
-              </TabsList>
-            </Tabs>
-            <div className="flex items-center gap-2">
-              <Input placeholder="Search…" />
-              <KbdGroup><Kbd>Ctrl</Kbd><Kbd>K</Kbd></KbdGroup>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
     </div>
   )
 }

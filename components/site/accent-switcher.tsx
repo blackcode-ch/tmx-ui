@@ -33,9 +33,20 @@ export function AccentSwitcher() {
     document.documentElement.style.setProperty("--tmx-accent", v)
   }
 
+  const next = () => pick(ACCENTS[(ACCENTS.findIndex((x) => x.value === accent) + 1) % ACCENTS.length].value)
+
   return (
-    <div className="flex items-center gap-2" role="radiogroup" aria-label="Accent colour">
-      <span className="hidden text-xs text-tmx-muted sm:inline">Accent</span>
+    <>
+    <button
+      type="button"
+      onClick={next}
+      aria-label="Change accent colour"
+      className="grid size-11 place-items-center rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring sm:hidden"
+    >
+      <span className="size-5 rounded-full ring-2 ring-white/70" style={{ backgroundColor: accent }} />
+    </button>
+    <div className="hidden items-center gap-2 sm:flex" role="radiogroup" aria-label="Accent colour">
+      <span className="text-xs text-tmx-muted">Accent</span>
       {ACCENTS.map((a) => (
         <button
           key={a.value}
@@ -53,5 +64,6 @@ export function AccentSwitcher() {
         />
       ))}
     </div>
+    </>
   )
 }
