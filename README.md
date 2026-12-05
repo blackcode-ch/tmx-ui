@@ -6,7 +6,7 @@ under the namespace `@tmx`. You copy the code into your app (you own it), like a
 - Look: dark glass (fill `#101422AD` to `#080A14C4`, stroke `#FFFFFF1F`, blur 10, radius 20), Inter, lucide,
   monochrome. Colour only carries meaning. One accent (`--tmx-accent`, default `#38BDF8`), user-pickable.
 - Stack: React 19, Tailwind 4, Radix (`radix-ui`), shadcn conventions.
-- Status: first batch, 18 parts + theme. Planned repo: `blackcode-ch/tmx-ui` (not published yet).
+- Status: first batch, 18 parts + theme. Repo: <https://github.com/blackcode-ch/tmx-ui>. Live: <https://tmx-ui.vercel.app>.
 
 ## Install
 
@@ -14,7 +14,7 @@ In a project that already ran `npx shadcn@latest init` (Tailwind 4):
 
 1. Add the registry to `components.json`:
    ```json
-   { "registries": { "@tmx": "https://<your-deployment>/r/{name}.json" } }
+   { "registries": { "@tmx": "https://tmx-ui.vercel.app/r/{name}.json" } }
    ```
    Local: `http://localhost:3000/r/{name}.json` (run `pnpm dev` or `pnpm start` here).
 2. Install the theme and parts:
